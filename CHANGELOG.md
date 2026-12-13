@@ -11,6 +11,35 @@ project-template の変更履歴。既存プロジェクトへ適用するエー
 - ファイルパスはプロジェクトルートからの相対パスで書く。
 - ファイルの追加・削除・移動はパスを明記する。
 
+## 2.2.0 - 2026-12-14
+
+> **意図**: 設計判断を残すための ADR（決定記録）のルール・置き場所・フォーマットを追加する。
+> **影響**: 生成プロジェクトに `.agents/rules/adr-rule.md`、`doc/rules/adr-rule.md`、`doc/materials/architecture/decisions/` が追加される。既存ファイルの置き換えは不要で、追記のみ。
+
+### Added
+
+- `.agents/rules/adr-rule.md`: 決定したらその場で ADR を書くルール
+- `doc/rules/adr-rule.md`: ADR の命名・front matter・status・構成のフォーマット
+- `doc/materials/architecture/decisions/`: ADR 置き場（`README.md`、`0001-record-decisions-as-adr.md`）
+
+### Changed
+
+- `doc/RULE.md`: `materials/architecture/decisions/` の責務を追記
+- `doc/materials/architecture/INDEX.md`、`README.md`: `decisions/` を追記
+- `AGENTS.md`: ADR 記録のルールを追記
+
+### 適用方法（2.1.0 → 2.2.0）
+
+1. `doc/rules/adr-rule.md` をテンプレートからコピーする。
+2. `.agents/rules/adr-rule.md` をテンプレートからコピーする。
+3. `doc/materials/architecture/decisions/` を作成する（`README.md` と `0001-record-decisions-as-adr.md` をコピー）。
+4. `doc/RULE.md` の Directory Responsibilities に `materials/architecture/decisions/` の行を追記する。
+5. `doc/materials/architecture/INDEX.md` と `README.md` に `decisions/` の節・行を追記する。
+6. `AGENTS.md` に ADR 記録のルール（`doc/materials/architecture/decisions/`、詳細は `.agents/rules/adr-rule.md`）を追記する。
+7. `.agents/template-version` を `2.2.0` に更新する。
+
+既存ファイルは上書きしない。追記部分だけをマージする。
+
 ## 2.1.0 - 2026-12-14
 
 > **意図**: 既存プロジェクトへ安全にマージできる形で、共有ルール（`.agents/`）と更新の自動化を追加する。

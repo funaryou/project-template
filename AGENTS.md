@@ -9,6 +9,8 @@
 - 一度読んだファイルは再読しない。再読前に変更を確認する。
   - 詳細: `.agents/rules/read-rule.md`
 - 既存ファイルは上書きせず、プロジェクト固有の内容を残してマージする。
+- 長期的に残す判断をしたら、その場で ADR を書く（`doc/materials/architecture/decisions/`）。
+  - 詳細: `.agents/rules/adr-rule.md`
 
 ## 参照
 
