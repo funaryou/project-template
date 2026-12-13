@@ -11,6 +11,10 @@
 - 既存ファイルは上書きせず、プロジェクト固有の内容を残してマージする。
 - 長期的に残す判断をしたら、その場で ADR を書く（`doc/materials/architecture/decisions/`）。
   - 詳細: `.agents/rules/adr-rule.md`
+- 非自明なロジックにはテストを書き、テストは実装と同じチェンジに含める。
+  - 詳細: `.agents/rules/testing-rule.md`
+- レビュー前に CI を通し、レビュー記録は `doc/materials/review/` に残す。
+  - 詳細: `.agents/rules/review-rule.md`
 
 ## 参照
 

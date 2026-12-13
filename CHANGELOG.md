@@ -11,6 +11,32 @@ project-template の変更履歴。既存プロジェクトへ適用するエー
 - ファイルパスはプロジェクトルートからの相対パスで書く。
 - ファイルの追加・削除・移動はパスを明記する。
 
+## 2.3.0 - 2026-12-14
+
+> **意図**: テスト・レビューのルールと、CI・セキュリティ・レビュー支援の GitHub Actions テンプレートを追加する。
+> **影響**: 生成プロジェクトに `.agents/rules/testing-rule.md`、`.agents/rules/review-rule.md`、`skills/ci/github-actions/SKILL.md` が追加される。既存ファイルの置き換えは不要。
+
+### Added
+
+- `.agents/rules/testing-rule.md`: 必須テスト、カバレッジ方針、モック方針
+- `.agents/rules/review-rule.md`: レビュー観点、コメントの書き方、記録、bot の扱い
+- `skills/ci/github-actions/SKILL.md`: CI（lint・typecheck・test）、CodeQL、Dependabot、secret scanning、レビュー支援のテンプレート
+
+### Changed
+
+- `AGENTS.md`: テスト・レビュールールへの参照を追記
+
+### 適用方法（2.2.0 → 2.3.0）
+
+1. `.agents/rules/testing-rule.md` をテンプレートからコピーする。
+2. `.agents/rules/review-rule.md` をテンプレートからコピーする。
+3. `skills/ci/github-actions/SKILL.md` をテンプレートからコピーする。
+4. `AGENTS.md` にテスト・レビュールールの参照を追記する（既存の記述は残す）。
+5. 必要に応じて `skills/ci/github-actions/SKILL.md` の手順で CI・CodeQL・Dependabot をプロジェクトへ導入する。
+6. `.agents/template-version` を `2.3.0` に更新する。
+
+既存ファイルは上書きしない。追記部分だけをマージする。
+
 ## 2.2.0 - 2026-12-14
 
 > **意図**: 設計判断を残すための ADR（決定記録）のルール・置き場所・フォーマットを追加する。
