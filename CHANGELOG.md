@@ -21,6 +21,7 @@ project-template の変更履歴。既存プロジェクトへ適用するエー
   - `.agents/template-version`: 適用済みテンプレートバージョン
 - `CHANGELOG.md`: この変更履歴
 - `.github/workflows/notify-ptcli.yml`: テンプレート push 時に ptcli へ `repository_dispatch` を送信
+- `.github/workflows/release-notes.yml`: master push 時に `.agents/template-version` と `CHANGELOG.md` から GitHub Release を自動作成
 - `.github/pull_request_template.md`
 - `AGENTS.md`: このリポジトリで作業するエージェント向けの入口ルール（CHANGELOG 更新・再読禁止）
 
