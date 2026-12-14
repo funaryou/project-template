@@ -18,7 +18,7 @@ project-template の変更履歴。既存プロジェクトへ適用するエー
 
 ### Added
 
-- `.agents/rules/testing-rule.md`: 必須テスト、カバレッジ方針、モック方針
+- `.agents/rules/testing-rule.md`: 必須テスト、テスト設計（層配分・AAA・観点・PBT）、カバレッジ方針、モック方針
 - `.agents/rules/review-rule.md`: レビュー観点、コメントの書き方、記録、bot の扱い
 - `skills/ci/github-actions/SKILL.md`: CI（lint・typecheck・test）、CodeQL、Dependabot、secret scanning、レビュー支援のテンプレート
 
