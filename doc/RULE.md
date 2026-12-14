@@ -22,6 +22,7 @@ doc/
 ## 3. Directory Responsibilities
 - `materials/architecture/system/`: システム全体構成、責務境界、外部連携方針、技術選定、機能一覧。
 - `materials/architecture/database/`: ER 図、テーブル設計、インデックス方針、マイグレーション設計。
+- `materials/architecture/decisions/`: 決定記録（ADR）。1 決定 1 ファイル。
 - `materials/architecture/structure/frontend/`: フロントエンド構造設計（レイヤ、状態管理、依存関係）。
 - `materials/architecture/structure/backend/`: バックエンド構造設計（レイヤ、ユースケース、依存関係）。
 - `materials/design/`: 画面設計資料、画面要件定義、プロトタイプ、デザインファイル（例: `design.pen`）。
