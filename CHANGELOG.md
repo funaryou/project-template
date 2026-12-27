@@ -11,6 +11,53 @@ project-template の変更履歴。既存プロジェクトへ適用するエー
 - ファイルパスはプロジェクトルートからの相対パスで書く。
 - ファイルの追加・削除・移動はパスを明記する。
 
+## 2.5.0 - 2026-12-27
+
+> **意図**: 常時読み込む文脈とツール出力の蓄積を抑え、ADR 参照を要約台帳＋個別ファイルの二層にする。
+> **影響**: 生成プロジェクトの `AGENTS.md` にルールが追加され、`doc/materials/architecture/decisions/decision-ledger.hm.md` が追加される。既存ファイルの上書きは不要。
+
+### Added
+
+- `doc/materials/architecture/decisions/decision-ledger.hm.md`: ADR の一覧を 1 決定 1 行で保持する決定台帳
+- `doc/materials/architecture/INDEX.md`: `decisions/` に台帳へのリンクを追加
+
+### Changed
+
+- `AGENTS.md`: ADR 台帳への 1 行追記、ツール出力を必要範囲・集計値のみ返すルール、区切りでの compaction を追加
+- `.agents/rules/adr-rule.md`: ADR 追加・更新時に台帳を更新するルールを追加
+- `.agents/template-version`: `2.4.0` → `2.5.0`
+
+### 適用方法（2.4.0 → 2.5.0）
+
+1. `doc/materials/architecture/decisions/decision-ledger.hm.md` をコピーし、既存 ADR を 1 決定 1 行で台帳へ転記する。
+2. `AGENTS.md` の「常に守るルール」に、ADR 台帳への追記、ツール出力の整形、区切りでの compaction の 3 行をマージする（既存のプロジェクト固有の行は残す）。
+3. `.agents/rules/adr-rule.md` に台帳更新ルールをマージする。
+4. `doc/materials/architecture/INDEX.md` の `decisions/` 表に台帳へのリンクを追加する。
+5. `.agents/template-version` を `2.5.0` に更新する。
+
+## 2.4.0 - 2026-12-20
+
+> **意図**: 生きている KPI 収集（トークン消費 + タスク実行）と、エージェント共通のコマンド許可リストをスキルとして追加する。
+> **影響**: 生成プロジェクトに `skills/ops/kpi/` と `skills/ops/permissions/` が追加される。既存ファイルの置き換えは不要。
+
+### Added
+
+- `skills/ops/kpi/`: `collect.py`（OpenCode / Codex の呼び出し単位 KPI 集計）、`SKILL.md`、`README.md`、`test_collect.py`
+- `skills/ops/permissions/`: `commands.jsonc`（正規化した許可リスト）、`apply.py`（OpenCode / Codex 設定生成）、`SKILL.md`、`test_apply.py`
+
+### Changed
+
+- `.gitignore`: KPI スナップショットの出力先 `.agents/kpi/` を追加
+
+### 適用方法（2.3.0 → 2.4.0）
+
+1. `skills/ops/kpi/` と `skills/ops/permissions/` をテンプレートからコピーする。
+2. `.gitignore` に `.agents/kpi/` を追記する。
+3. 必要なら `skills/ops/permissions/commands.jsonc` にプロジェクト固有のコマンドを追記する。
+4. `python3 skills/ops/permissions/apply.py --root . --check` で差分を確認してから `apply.py` を実行する。既存の shell ルールは置き換わるため、`opencode.jsonc` の他のキーと shell 以外のルールは保持されるが、事前にバックアップを取る。
+5. `python3 -m unittest skills.ops.kpi.test_collect skills.ops.permissions.test_apply` を実行する。
+6. `.agents/template-version` を `2.4.0` に更新する。
+
 ## 2.3.0 - 2026-12-14
 
 > **意図**: テスト・レビューのルールと、CI・セキュリティ・レビュー支援の GitHub Actions テンプレートを追加する。
